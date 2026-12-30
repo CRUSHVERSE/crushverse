@@ -1,0 +1,60 @@
+
+let crushPlayer = null;
+let breakPlayer = null;
+let musicStarted = false;
+
+const CRUSH_VIDEO = "aKGCXYX7jN8";
+
+// Kısa Bir Ara için gerçek YouTube video ID'sini buraya ekle.
+const SHORT_BREAK_VIDEO = "KISA_BIR_ARA_VIDEO_ID";
+
+function startGameMusic(){
+  if(musicStarted) return;
+
+  musicStarted = true;
+
+  const frame = document.createElement("iframe");
+  frame.id = "crushMusic";
+  frame.width = "1";
+  frame.height = "1";
+  frame.style.position = "fixed";
+  frame.style.left = "-100px";
+  frame.allow = "autoplay; encrypted-media";
+  frame.src =
+    "https://www.youtube-nocookie.com/embed/" +
+    CRUSH_VIDEO +
+    "?autoplay=1&loop=1&playlist=" +
+    CRUSH_VIDEO;
+
+  document.body.appendChild(frame);
+
+  say("🎵 CRUSH çalıyor!");
+}
+
+function openMusic(){
+  startGameMusic();
+  say("CRUSH müziği başlatıldı!");
+}
+
+function playShortBreak(){
+  const old = document.getElementById("breakMusic");
+  if(old) old.remove();
+
+  if(SHORT_BREAK_VIDEO === "KISA_BIR_ARA_VIDEO_ID"){
+    say("Kısa Bir Ara bağlantısı henüz eklenmedi.");
+    return;
+  }
+
+  const frame = document.createElement("iframe");
+  frame.id = "breakMusic";
+  frame.width = "300";
+  frame.height = "170";
+  frame.allow = "autoplay; encrypted-media";
+  frame.src =
+    "https://www.youtube-nocookie.com/embed/" +
+    SHORT_BREAK_VIDEO +
+    "?autoplay=1";
+
+  document.querySelector("#pause .panel").appendChild(frame);
+  say("☕ Kısa Bir Ara başladı!");
+}
